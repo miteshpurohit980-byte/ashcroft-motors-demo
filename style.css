@@ -159,3 +159,11 @@ body.board{background:#e9e9e6}
   .hero{padding:40px 0 60px}
   h1{font-size:34px}
 }
+/* ---------- photography ---------- */
+.hero-side{display:grid;gap:14px}
+.hero-img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;border:1px solid var(--line-d)}
+.band{margin:0 0 16px}
+.band img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.credit{font-size:11px;color:rgba(244,244,242,.45);margin-top:6px;line-height:1.5}
+footer .credit a{color:var(--amber-l)}
+@media(max-width:860px){ .hero-img{aspect-ratio:4/3} }
