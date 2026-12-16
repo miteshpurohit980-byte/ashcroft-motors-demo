@@ -80,8 +80,11 @@
     $("#tParts").textContent = parts;
     $("#tReady").textContent = ready;
 
-    if (!order.length) { $("#empty").style.display = "block"; return; }
-    $("#empty").style.display = "none";
+    if (!order.length) {
+      var jobsEl = $("#jobs");
+      if (!jobsEl.querySelector(".empty")) jobsEl.innerHTML = emptyMarkup();
+      return;
+    }
 
     var html = order.slice().reverse().map(function (id) {
       var j = jobs[id], q = j.req, idx = AM.stageIndex(j.stage);
@@ -111,6 +114,11 @@
     }).join("");
 
     $("#jobs").innerHTML = html;
+  }
+
+  function emptyMarkup() {
+    return '<div class="empty"><b>No job cards on the board.</b>' +
+      'Slot requests land here as they come in, with the reg and the job on them, so nothing gets read out over the phone again.</div>';
   }
 
   document.addEventListener("click", function (e) {
