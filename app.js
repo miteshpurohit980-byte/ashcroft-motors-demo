@@ -5,7 +5,7 @@
   "use strict";
 
   var CHANNEL = "am-bay-6rk3pv9wq2xs";
-  var TOPIC = "https://ntfy.sh/" + CHANNEL;
+  var TOPIC = "https://ntfy.envs.net/" + CHANNEL;
 
   var STAGES = [
     { key: "requested", board: "Waiting to be booked in", short: "Requested",
