@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashcroft Motors — request a service slot</title>
+<meta name="description" content="Two ramps, three bays, forty years on the same corner. Request a service slot any hour and follow the job card from booking to collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">AM</span><span><b>Ashcroft Motors</b><span>Servicing · MOT · Diagnostics</span></span></a>
+    <nav>
+      <a href="#request">Request a slot</a>
+      <a href="board.html">The bay board</a>
+      <a class="btn btn-amber" href="#request">Book the ramp</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Two ramps · three bays · since 1981</p>
+      <h1>The phone rings while<br>you're <em>under a car.</em></h1>
+      <p class="lede">So stop answering it. A driver asks for a slot at nine at night, it lands on the bay board with the reg on it, and they can follow the job card from booked in to ready for collection without ringing to ask.</p>
+      <div class="hero-cta">
+        <a class="btn btn-amber" href="#request">Request a service slot</a>
+        <a class="btn btn-ghost" href="board.html">See the bay board</a>
+      </div>
+    </div>
+    <div class="plate">
+      <span class="reg">KX19 LMN</span>
+      <div class="row"><span>Job</span><b>Full service</b></div>
+      <div class="row"><span>Slot</span><b>Tue, 8am drop-off</b></div>
+      <div class="row"><span>On the ramp</span><b>Wheels off</b></div>
+      <div class="row"><span>Status calls today</span><b>0</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="request">
+  <div class="wrap">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Request a service slot</h2>
+          <p>The reg is all we need to start. No account, no card.</p>
+        </div>
+        <div class="steps" id="steps">
+          <span data-step="1" class="on">The car</span>
+          <span data-step="2">The job</span>
+          <span data-step="3">You</span>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="pane on" id="pane1">
+          <div class="field" style="max-width:340px">
+            <label for="reg">Registration</label>
+            <input id="reg" class="reg-in" placeholder="KX19 LMN" maxlength="9" autocomplete="off" spellcheck="false">
+            <span class="hint">Bring the reg and the vehicle comes with it. Nothing else to type.</span>
+          </div>
+          <div class="row-end">
+            <p class="fine">Anything we cannot price before we see it — a clutch, a knock, a warning light with no code — gets a call before any work starts.</p>
+            <button class="btn btn-dark" id="next1" disabled>What needs doing →</button>
+          </div>
+        </div>
+
+        <div class="pane" id="pane2">
+          <p class="label">What needs doing?</p>
+          <div class="chips" id="services" style="margin-bottom:22px"></div>
+          <p class="label">Which day?</p>
+          <div class="chips" id="days" style="margin-bottom:22px"></div>
+          <p class="label">Drop-off window</p>
+          <div class="chips" id="windows"></div>
+          <div class="row-end">
+            <button class="linkbtn" data-back="1">← The car</button>
+            <button class="btn btn-dark" id="next2" disabled>Your details →</button>
+          </div>
+        </div>
+
+        <div class="pane" id="pane3">
+          <div class="grid2">
+            <div class="field"><label for="name">Name</label><input id="name" autocomplete="name" placeholder="Daniel Okafor"></div>
+            <div class="field"><label for="phone">Mobile, for the job card</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="07700 900456"></div>
+          </div>
+          <div class="field"><label for="note">Anything else the workshop should know</label><textarea id="note" rows="2" placeholder="A noise over speed bumps, an MOT due date, a child seat in the back."></textarea></div>
+          <div class="row-end">
+            <p class="fine">One job card per car. The workshop confirms the slot on this page, and the reg goes on the board.</p>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button class="linkbtn" data-back="2">← The job</button>
+              <button class="btn btn-amber" id="send">Book the ramp</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" id="pane4">
+          <div class="status">
+            <span class="pill" id="pill"><i></i><span id="pillText">On the board</span></span>
+            <h3 id="statusHead"><span class="spin"></span>Raising it on the ramp…</h3>
+            <p id="statusBody">Your request is on its way to the workshop.</p>
+            <p class="ref" id="ref"></p>
+          </div>
+          <div class="row-end">
+            <p class="fine">Keep this page, or open the job card any time. It moves by itself as the car moves through the workshop.</p>
+            <a class="btn btn-line" id="trackLink" href="#" style="display:none">Open the job card →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="how-grid">
+      <div><i>01</i><b>The slot is asked for</b><p>Evening, Sunday afternoon, from the car park. The reg, the job and a drop-off window, in under a minute.</p></div>
+      <div><i>02</i><b>It lands on the bay board</b><p>The workshop books it in from the board. No message taken, no callback, no reg read out over a bad line.</p></div>
+      <div><i>03</i><b>The driver stops ringing</b><p>In the bay, wheels off, waiting on parts, ready for collection. They watch it happen instead of asking.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Ashcroft Motors</b> · Unit 4, Ashcroft Yard · Mon–Fri 8–6, Sat 8–1</div>
+    <div>A working demo built by <a href="https://www.fiverr.com/mitesh_builds">mitesh_builds</a>. The garage is invented; the job card is real.</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var state = { reg: null, service: null, day: null, window: null, id: null };
+  var stream = null;
+
+  /* ---- step one: the car ---- */
+  var reg = $("#reg");
+  reg.addEventListener("input", function () {
+    var v = reg.value.toUpperCase().replace(/[^A-Z0-9 ]/g, "");
+    reg.value = v;
+    state.reg = v.replace(/\s+/g, " ").trim();
+    $("#next1").disabled = state.reg.length < 4;
+  });
+  $("#next1").onclick = function () { show(2); };
+
+  /* ---- step two: the job, the day, the window ---- */
+  var servicesEl = $("#services"), daysEl = $("#days"), windowsEl = $("#windows");
+  [["MOT", "45 min"], ["Full service", "3 hrs"], ["Interim service", "90 min"],
+   ["Brakes", "2 hrs"], ["Diagnostics", "1 hr"], ["Tyres", "45 min"]].forEach(function (s) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = s[0] + "<small>" + s[1] + " in the bay</small>";
+    b.onclick = function () {
+      state.service = s[0];
+      [].forEach.call(servicesEl.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      arm();
+    };
+    servicesEl.appendChild(b);
+  });
+
+  var DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var now = new Date();
+  for (var i = 0; i < 7; i++) {
+    (function (i) {
+      var d = new Date(now.getTime() + i * 86400000);
+      var shut = d.getDay() === 0;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "false");
+      var head = i === 0 ? "Today" : (i === 1 ? "Tomorrow" : DAYS[d.getDay()]);
+      b.innerHTML = head + "<small>" + (shut ? "shut" : d.getDate() + " " + MONTHS[d.getMonth()]) + "</small>";
+      if (shut) { b.disabled = true; b.style.opacity = ".35"; b.style.cursor = "not-allowed"; }
+      b.onclick = function () {
+        state.day = DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()];
+        [].forEach.call(daysEl.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        arm();
+      };
+      daysEl.appendChild(b);
+    })(i);
+  }
+
+  ["8 – 10am","10am – 12pm","12 – 2pm","2 – 4pm","4 – 6pm"].forEach(function (w) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "false");
+    b.textContent = w;
+    b.onclick = function () {
+      state.window = w;
+      [].forEach.call(windowsEl.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      arm();
+    };
+    windowsEl.appendChild(b);
+  });
+
+  function arm() { $("#next2").disabled = !(state.service && state.day && state.window); }
+
+  /* ---- panes ---- */
+  function show(n) {
+    [1,2,3,4].forEach(function (i) { $("#pane" + i).classList.toggle("on", i === n); });
+    [].forEach.call($("#steps").children, function (s) { s.classList.toggle("on", +s.dataset.step === n); });
+    if (n === 4) window.scrollTo({ top: $("#request").offsetTop - 16, behavior: "smooth" });
+  }
+  $("#next2").onclick = function () { show(3); };
+  [].forEach.call(document.querySelectorAll("[data-back]"), function (b) {
+    b.onclick = function () { show(+b.dataset.back); };
+  });
+
+  /* ---- the job card, as it moves ---- */
+  function paint(ev) {
+    var stage = AM.STAGES[AM.stageIndex(ev.stage)];
+    var pill = $("#pill");
+    if (ev.stage === "ready" || ev.stage === "collected") pill.className = "pill ok";
+    else pill.className = "pill";
+    $("#pillText").textContent = stage.short;
+    $("#statusHead").textContent = stage.board;
+    $("#statusBody").textContent = stage.track;
+  }
+
+  $("#send").onclick = function () {
+    var name = $("#name").value.trim(), phone = $("#phone").value.trim();
+    if (name.length < 2) { $("#name").focus(); $("#name").style.borderColor = "#b02a1d"; return; }
+    if (phone.replace(/\D/g, "").length < 7) { $("#phone").focus(); $("#phone").style.borderColor = "#b02a1d"; return; }
+
+    state.id = AM.ref();
+    $("#ref").textContent = "Job card " + state.id;
+    $("#pill").className = "pill"; $("#pillText").textContent = "On the board";
+    $("#statusHead").innerHTML = '<span class="spin"></span>Raising it on the ramp…';
+    $("#statusBody").textContent = "Your request is on its way to the workshop.";
+    show(4);
+
+    var request = {
+      t: "request", id: state.id, reg: state.reg, service: state.service, day: state.day,
+      window: state.window, name: name, phone: phone, note: $("#note").value.trim(), at: Date.now()
+    };
+
+    CS_publish(request).then(function () {
+      var stage = AM.STAGES[0];
+      $("#statusHead").innerHTML = '<span class="spin"></span>Waiting on the bay board…';
+      $("#statusBody").textContent = "It is on the board. The workshop books it into the ramp and this page moves with it.";
+      var link = $("#trackLink");
+      link.href = "track.html?job=" + encodeURIComponent(state.id);
+      link.style.display = "inline-flex";
+    }).catch(function () {
+      $("#pill").className = "pill no"; $("#pillText").textContent = "Not sent";
+      $("#statusHead").textContent = "That didn't make it to the bay.";
+      $("#statusBody").textContent = "The channel is down, not the workshop. Try once more, or ring 020 7946 0455.";
+    });
+
+    if (!stream) {
+      stream = AM.subscribe(function (ev) {
+        if (ev.t === "status" && ev.id === state.id) paint(ev);
+      });
+    }
+  };
+
+  function CS_publish(ev) { return AM.publish(ev); }
+})();
+</script>
+</body>
+</html>

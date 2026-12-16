@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashcroft Motors — the bay board</title>
+<meta name="description" content="The workshop board: every job card as it comes in, and every car as it moves through the bays.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="board">
+
+<div class="boardhead">
+  <div class="wrap">
+    <div>
+      <h1>The bay board</h1>
+      <p class="meta" id="meta">Ashcroft Motors · two ramps · three bays</p>
+    </div>
+    <div class="live"><i></i><span id="liveText">Listening to the workshop</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <dl class="tally">
+    <div><dt>On the board</dt><dd id="tBoard">0</dd></div>
+    <div><dt>In the bay</dt><dd id="tBay">0</dd></div>
+    <div><dt>Waiting on parts</dt><dd id="tParts">0</dd></div>
+    <div><dt>Ready for collection</dt><dd id="tReady">0</dd></div>
+  </dl>
+
+  <div class="jobs" id="jobs">
+    <div class="empty" id="empty">
+      <b>No job cards on the board.</b>
+      Slot requests land here as they come in, with the reg and the job on them, so nothing gets read out over the phone again.
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var jobs = {}, order = [];
+
+  var d = new Date();
+  var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  $("#meta").textContent = DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()] +
+    " · two ramps · three bays";
+
+  function apply(ev) {
+    if (ev.t === "request") {
+      if (jobs[ev.id]) return;
+      jobs[ev.id] = { req: ev, stage: "requested", history: [ev.at] };
+      order.push(ev.id);
+      render();
+    } else if (ev.t === "status") {
+      var j = jobs[ev.id];
+      if (!j) return;
+      j.stage = ev.stage;
+      j.history.push(ev.at);
+      render();
+    }
+  }
+
+  function render() {
+    var board = 0, bay = 0, parts = 0, ready = 0;
+    order.forEach(function (id) {
+      var s = jobs[id].stage;
+      if (s !== "collected") board++;
+      if (s === "bay" || s === "wheels") bay++;
+      if (s === "parts") parts++;
+      if (s === "ready") ready++;
+    });
+    $("#tBoard").textContent = board;
+    $("#tBay").textContent = bay;
+    $("#tParts").textContent = parts;
+    $("#tReady").textContent = ready;
+
+    if (!order.length) { $("#empty").style.display = "block"; return; }
+    $("#empty").style.display = "none";
+
+    var html = order.slice().reverse().map(function (id) {
+      var j = jobs[id], q = j.req, idx = AM.stageIndex(j.stage);
+      var stage = AM.STAGES[idx];
+      var next = AM.STAGES[idx + 1];
+      var prev = AM.STAGES[idx - 1];
+      var cls = j.stage === "ready" ? " s-ready" : j.stage === "parts" ? " s-parts" :
+                j.stage === "collected" ? " s-collected" : "";
+      var bars = AM.STAGES.map(function (s, i) {
+        return '<i class="' + (i <= idx ? "on" : "") + '"></i>';
+      }).join("");
+      return '<article class="job' + cls + '" data-job="' + q.id + '">' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">' +
+          '<span class="reg">' + AM.esc(q.reg) + '</span>' +
+          '<span class="sub">' + AM.esc(q.id) + '</span>' +
+        '</div>' +
+        '<h3>' + AM.esc(q.service) + ' · ' + AM.esc(q.day) + ' · ' + AM.esc(q.window) + '</h3>' +
+        '<p class="sub">' + AM.esc(q.name) + ' · ' + AM.esc(q.phone) + '</p>' +
+        (q.note ? '<p class="sub" style="font-family:var(--sans);font-size:12.5px">“' + AM.esc(q.note) + '”</p>' : '') +
+        '<div class="stagebar">' + bars + '</div>' +
+        '<div class="stagename">' + stage.board + '</div>' +
+        '<div class="acts">' +
+          (next ? '<button class="btn btn-dark" data-move="' + q.id + '" data-stage="' + next.key + '">' + next.board + ' →</button>' : '') +
+          (prev ? '<button class="btn btn-line" data-move="' + q.id + '" data-stage="' + prev.key + '">← ' + prev.short + '</button>' : '') +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    $("#jobs").innerHTML = html;
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-move]");
+    if (!b) return;
+    var id = b.dataset.move, stage = b.dataset.stage;
+    b.disabled = true;
+    AM.publish({ t: "status", id: id, stage: stage, at: Date.now() }).catch(function () {
+      b.disabled = false;
+      b.textContent = "Didn't reach the board — tap again";
+    });
+  });
+
+  var es = AM.subscribe(apply);
+  es.onerror = function () { $("#liveText").textContent = "Off the board — reconnecting"; };
+  es.onopen = function () { $("#liveText").textContent = "Listening to the workshop"; };
+})();
+</script>
+</body>
+</html>

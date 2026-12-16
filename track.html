@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashcroft Motors — your job card</title>
+<meta name="description" content="Follow your car through the workshop: booked in, in the bay, wheels off, ready for collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">AM</span><span><b>Ashcroft Motors</b><span>Servicing · MOT · Diagnostics</span></span></a>
+    <nav>
+      <a href="index.html">Request a slot</a>
+      <a href="board.html">The bay board</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap track">
+  <div class="card">
+    <div class="card-body">
+      <p class="label">Your job card</p>
+      <div class="reg-big" id="regPlate">— — —</div>
+
+      <div class="status" style="border:0;padding:0;margin-top:6px">
+        <span class="pill" id="pill"><i></i><span id="pillText">Looking for it</span></span>
+        <h3 id="head"><span class="spin"></span>Looking for the job card…</h3>
+        <p id="body">Pulling the card up from the board.</p>
+        <p class="ref" id="ref"></p>
+      </div>
+
+      <ul class="timeline" id="timeline"></ul>
+
+      <p class="fine" style="margin-top:8px">The card moves by itself as the car moves. Nothing here needs refreshing, and nothing needs ringing to check.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>Ashcroft Motors</b> · Unit 4, Ashcroft Yard · Mon–Fri 8–6, Sat 8–1</div>
+    <div>A working demo built by <a href="https://www.fiverr.com/mitesh_builds">mitesh_builds</a>.</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var id = new URLSearchParams(location.search).get("job");
+  var found = false;
+
+  if (!id) {
+    $("#pill").className = "pill no"; $("#pillText").textContent = "No job card";
+    $("#head").textContent = "That link has no job card in it.";
+    $("#body").textContent = "Ask the workshop for the job card link, or request a slot and one is made for you.";
+    return;
+  }
+
+  $("#ref").textContent = "Job card " + id;
+
+  function draw(stage, req) {
+    var idx = AM.stageIndex(stage);
+    if (req && req.reg) $("#regPlate").textContent = req.reg;
+    var s = AM.STAGES[idx];
+    $("#pill").className = (stage === "ready" || stage === "collected") ? "pill ok" : "pill";
+    $("#pillText").textContent = s.short;
+    $("#head").textContent = s.board;
+    $("#body").textContent = s.track;
+
+    $("#timeline").innerHTML = AM.STAGES.map(function (st, i) {
+      if (i > idx) return "";
+      var cls = i === idx ? "now" : "done";
+      return '<li class="' + cls + '"><span class="dot">' + (i === idx ? "•" : "✓") + '</span>' +
+        '<div><b>' + st.board + '</b><span>' + st.track + '</span></div></li>';
+    }).join("");
+  }
+
+  var es = AM.subscribe(function (ev) {
+    if (ev.id !== id) return;
+    if (ev.t === "request") { found = true; draw("requested", ev); }
+    if (ev.t === "status") { found = true; draw(ev.stage); }
+  });
+
+  setTimeout(function () {
+    if (!found) {
+      $("#pill").className = "pill no"; $("#pillText").textContent = "Not on the board";
+      $("#head").textContent = "No job card with that number today.";
+      $("#body").textContent = "It may have been collected and cleared, or the link may be from another day. Ring the workshop on 020 7946 0455 and they will pull it up.";
+    }
+  }, 5000);
+})();
+</script>
+</body>
+</html>
