@@ -60,6 +60,12 @@
     } else if (ev.t === "status") {
       var j = jobs[ev.id];
       if (!j) return;
+      if (ev.stage === "void") {
+        delete jobs[ev.id];
+        order = order.filter(function (x) { return x !== ev.id; });
+        render();
+        return;
+      }
       j.stage = ev.stage;
       j.history.push(ev.at);
       render();
