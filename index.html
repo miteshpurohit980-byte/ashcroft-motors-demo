@@ -60,15 +60,20 @@
           <span data-step="1" class="on">The car</span>
           <span data-step="2">The job</span>
           <span data-step="3">You</span>
+          <span data-step="4">Check</span>
         </div>
       </div>
       <div class="card-body">
 
+        <p style="margin:0 0 20px;padding:14px 16px;border:1px solid rgba(176,42,29,.4);border-left:4px solid #b02a1d;background:#fdf1ee;border-radius:3px;font-size:14.5px;line-height:1.55;color:#2b1614">
+          <b>This is a demonstration site.</b> Ashcroft Motors is an invented garage, and anything you send here is published to a public demo channel that anyone with the link can read. Please don't type your real name, number or registration. The fields are already filled with sample values, so you can simply click through.
+        </p>
+
         <div class="pane on" id="pane1">
           <div class="field" style="max-width:340px">
             <label for="reg">Registration</label>
-            <input id="reg" class="reg-in" placeholder="KX19 LMN" maxlength="9" autocomplete="off" spellcheck="false">
-            <span class="hint">Bring the reg and the vehicle comes with it. Nothing else to type.</span>
+            <input id="reg" class="reg-in" value="KX19 LMN" placeholder="KX19 LMN" maxlength="9" autocomplete="off" spellcheck="false">
+            <span class="hint">A sample registration, already filled in. Change it to another invented plate if you like, never a real one.</span>
           </div>
           <div class="row-end">
             <p class="fine">Anything we cannot price before we see it — a clutch, a knock, a warning light with no code — gets a call before any work starts.</p>
@@ -90,21 +95,39 @@
         </div>
 
         <div class="pane" id="pane3">
+          <p class="fine" style="margin:0 0 14px;padding:10px 12px;background:#f4f1ec;border-radius:3px;line-height:1.55;max-width:none">The name and number are already filled with sample values. Please keep them invented. This is a demo, not a real booking.</p>
           <div class="grid2">
-            <div class="field"><label for="name">Name</label><input id="name" autocomplete="name" placeholder="Daniel Okafor"></div>
-            <div class="field"><label for="phone">Mobile, for the job card</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="07700 900456"></div>
+            <div class="field"><label for="name">Name (sample)</label><input id="name" value="Daniel Okafor" autocomplete="off" placeholder="Daniel Okafor"></div>
+            <div class="field"><label for="phone">Mobile, for the job card (sample)</label><input id="phone" value="07700 900456" inputmode="tel" autocomplete="off" placeholder="07700 900456"></div>
           </div>
           <div class="field"><label for="note">Anything else the workshop should know</label><textarea id="note" rows="2" placeholder="A noise over speed bumps, an MOT due date, a child seat in the back."></textarea></div>
           <div class="row-end">
             <p class="fine">One job card per car. The workshop confirms the slot on this page, and the reg goes on the board.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
               <button class="linkbtn" data-back="2">← The job</button>
-              <button class="btn btn-amber" id="send">Book the ramp</button>
+              <button class="btn btn-amber" id="check">Check it over →</button>
             </div>
           </div>
         </div>
 
         <div class="pane" id="pane4">
+          <p class="label">Before it goes on the board</p>
+          <div style="border:1px solid rgba(176,42,29,.35);border-left:4px solid #b02a1d;background:#fdf1ee;border-radius:3px;padding:14px 16px;margin-bottom:18px">
+            <p style="margin:0 0 8px;font-size:14.5px;line-height:1.55;color:#2b1614"><b>Nothing has been sent yet.</b> This is a demonstration site. Ashcroft Motors is an invented garage, and this request would be published to a public demo channel that anyone with the link can read. Please don't put your real name, number or registration in it.</p>
+            <p style="margin:0;font-size:14.5px;line-height:1.55;color:#2b1614">The reg, name and number below are samples. Send it as it stands and only samples go out.</p>
+          </div>
+          <dl id="review" style="margin:0 0 20px;display:grid;grid-template-columns:auto 1fr;gap:7px 18px;font-size:14.5px"></dl>
+          <div class="row-end">
+            <p class="fine">Nothing leaves this page until you tap send.</p>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button class="linkbtn" data-back="3">← Change the details</button>
+              <button class="linkbtn" id="cancel">Don't send anything</button>
+              <button class="btn btn-amber" id="send">Yes, send the sample request</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" id="pane5">
           <div class="status">
             <span class="pill" id="pill"><i></i><span id="pillText">On the board</span></span>
             <h3 id="statusHead"><span class="spin"></span>Raising it on the ramp…</h3>
@@ -143,7 +166,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 <script>
 (function () {
   "use strict";
@@ -159,6 +182,7 @@
     state.reg = v.replace(/\s+/g, " ").trim();
     $("#next1").disabled = state.reg.length < 4;
   });
+  reg.dispatchEvent(new Event("input"));
   $("#next1").onclick = function () { show(2); };
 
   /* ---- step two: the job, the day, the window ---- */
@@ -216,9 +240,9 @@
 
   /* ---- panes ---- */
   function show(n) {
-    [1,2,3,4].forEach(function (i) { $("#pane" + i).classList.toggle("on", i === n); });
-    [].forEach.call($("#steps").children, function (s) { s.classList.toggle("on", +s.dataset.step === n); });
-    if (n === 4) window.scrollTo({ top: $("#request").offsetTop - 16, behavior: "smooth" });
+    [1,2,3,4,5].forEach(function (i) { $("#pane" + i).classList.toggle("on", i === n); });
+    [].forEach.call($("#steps").children, function (s) { s.classList.toggle("on", +s.dataset.step === Math.min(n, 4)); });
+    if (n === 5) window.scrollTo({ top: $("#request").offsetTop - 16, behavior: "smooth" });
   }
   $("#next2").onclick = function () { show(3); };
   [].forEach.call(document.querySelectorAll("[data-back]"), function (b) {
@@ -236,21 +260,47 @@
     $("#statusBody").textContent = stage.track;
   }
 
+  /* ---- the check before anything leaves the page ---- */
+  function fillReview() {
+    var rows = [
+      ["Registration", state.reg],
+      ["Job", state.service],
+      ["Day", state.day],
+      ["Drop-off", state.window],
+      ["Name", $("#name").value.trim()],
+      ["Number", AM.maskPhone($("#phone").value)]
+    ];
+    $("#review").innerHTML = rows.map(function (r) {
+      return '<dt style="color:#5b666c;letter-spacing:.1em;text-transform:uppercase;font-size:11px;padding-top:4px">' + r[0] + '</dt>' +
+             '<dd style="margin:0">' + AM.esc(r[1]) + '</dd>';
+    }).join("");
+  }
+
+  $("#check").onclick = function () {
+    var name = $("#name").value.trim(), phone = $("#phone").value.trim();
+    if (name.length < 2) { show(3); $("#name").focus(); $("#name").style.borderColor = "#b02a1d"; return; }
+    if (phone.replace(/\D/g, "").length < 7) { show(3); $("#phone").focus(); $("#phone").style.borderColor = "#b02a1d"; return; }
+    fillReview();
+    show(4);
+  };
+
+  $("#cancel").onclick = function () { show(1); };
+
   $("#send").onclick = function () {
     var name = $("#name").value.trim(), phone = $("#phone").value.trim();
-    if (name.length < 2) { $("#name").focus(); $("#name").style.borderColor = "#b02a1d"; return; }
-    if (phone.replace(/\D/g, "").length < 7) { $("#phone").focus(); $("#phone").style.borderColor = "#b02a1d"; return; }
+    if (name.length < 2) { show(3); $("#name").focus(); return; }
+    if (phone.replace(/\D/g, "").length < 7) { show(3); $("#phone").focus(); return; }
 
     state.id = AM.ref();
     $("#ref").textContent = "Job card " + state.id;
     $("#pill").className = "pill"; $("#pillText").textContent = "On the board";
     $("#statusHead").innerHTML = '<span class="spin"></span>Raising it on the ramp…';
     $("#statusBody").textContent = "Your request is on its way to the workshop.";
-    show(4);
+    show(5);
 
     var request = {
       t: "request", id: state.id, reg: state.reg, service: state.service, day: state.day,
-      window: state.window, name: name, phone: phone, note: $("#note").value.trim(), at: Date.now()
+      window: state.window, name: name, phone: AM.maskPhone(phone), note: $("#note").value.trim(), at: Date.now()
     };
 
     CS_publish(request).then(function () {
