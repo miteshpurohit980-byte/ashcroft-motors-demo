@@ -4,7 +4,7 @@
 (function (global) {
   "use strict";
 
-  var CHANNEL = "am-bay-6rk3pv9wq2xs";
+  var CHANNEL = "am-bay-z2x0dxhy2pryy3ryrbd5nkkg3wai";
   var TOPIC = "https://ntfy.envs.net/" + CHANNEL;
 
   var STAGES = [
@@ -54,6 +54,13 @@
     return es;
   }
 
+  /* Nothing a stranger types reaches the relay in full. The board only has to
+     prove that a request arrived, so the number travels as its last three. */
+  function maskPhone(raw) {
+    var d = String(raw == null ? "" : raw).replace(/\D/g, "");
+    return d.length >= 3 ? "sample \u00b7\u00b7\u00b7" + d.slice(-3) : "sample";
+  }
+
   function ref() {
     var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "";
     for (var i = 0; i < 5; i++) s += alphabet[Math.floor(Math.random() * alphabet.length)];
@@ -73,6 +80,6 @@
     });
   }
 
-  global.AM = { publish: publish, subscribe: subscribe, ref: ref, clock: clock, esc: esc,
+  global.AM = { publish: publish, subscribe: subscribe, ref: ref, clock: clock, esc: esc, maskPhone: maskPhone,
                 STAGES: STAGES, stageIndex: stageIndex, CHANNEL: CHANNEL };
 })(window);
